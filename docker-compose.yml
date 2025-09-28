@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  python-app:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000" # Example if you have a web server
+    depends_on:
+      - postgres-db
+
+  postgres-db:
+    image: postgres:13
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=baseball_db
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+
+volumes:
+  postgres_data:
